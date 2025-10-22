@@ -1,21 +1,35 @@
-import Greeting from "./Greeting.jsx";
-import UserCard from "./UserCard.jsx";
-import Footer from "./Footer.jsx";
-import UserForm from "./UserForm.jsx";
+import HeaderBar from "./components/HeaderBar.jsx";
+import MainContent from "./components/maincontent.jsx";
+import Sidebar from "./components/Sidebar.jsx";
 
 export default function App() {
+  const appStyle = {
+    minHeight: "100vh",
+    padding: "32px",
+    display: "flex",
+    flexDirection: "column",
+    gap: "24px",
+    backgroundColor: "#fdf9f3",
+    fontFamily: "'Georgia', 'Times New Roman', serif",
+    boxSizing: "border-box",
+    maxWidth: "960px",
+    margin: "0 auto",
+  };
+
+  const layoutStyle = {
+    display: "grid",
+    gridTemplateColumns: "minmax(0, 2fr) minmax(0, 1fr)",
+    gap: "24px",
+    alignItems: "stretch",
+  };
+
   return (
-    <main style={{ fontFamily: "system-ui", padding: 24 }}>
-      <h1>React — Props & Components</h1>
-
-      <Greeting name="Pon" />
-
-      <UserForm />
-
-      <UserCard name="Kavitha" role="GenAI Architect" company="EPam" />
-      <UserCard name="Jagannath" role="Lead Data Engineer" company="Chubb" />
-
-      <Footer />
-    </main>
+    <div style={appStyle}>
+      <HeaderBar />
+      <div style={layoutStyle}>
+        <MainContent name="Mack" position={5} />
+        <Sidebar />
+      </div>
+    </div>
   );
 }
